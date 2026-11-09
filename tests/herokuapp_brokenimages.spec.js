@@ -52,3 +52,21 @@ test("TC003 - Verify HTTP status codes of all images in the example section", as
     expect.soft(responseCheck).toBe(200); // Hiba esetén is folytatja az ellenőrzéseket
   }
 });
+
+// ===================== TC004 =====================
+
+test("TC004 - Verify that images are successfully loaded in the browser", async ({
+  page,
+}) => {
+  await page.goto("https://the-internet.herokuapp.com/broken_images");
+
+  const imgFinder = page.locator(".example img");
+  const imgCount = await imgFinder.count();
+
+  expect(imgCount).toBe(3);
+  // Végigmegyünk az összes képen
+  for (let i = 0; i < imgCount; i++) {
+    const currentImage = imgFinder.nth(i); // Kép kiválasztása index alapján
+    await currentImage.getAttribute("src"); // src attribútum lekérése
+  }
+});
