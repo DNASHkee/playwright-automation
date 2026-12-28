@@ -26,11 +26,11 @@ Tippek:
 import { test, expect } from "@playwright/test";
 
 const URL = "https://high-flyer.hu/hetihazi/feladat3_penzfeldobas.html";
-test.describe("GROUP", () => {
+test.describe("Coin Flip Tests", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(URL, { waitUntil: "domcontentloaded" });
   });
-  test("@coinflip", async ({ page }) => {
+  test("Verify that at least 30 out of 100 coin flips result in heads @coinflip", async ({ page }) => {
     const button = page.locator("#submit");
     const result = page.locator("#lastResult");
     let headCount = 0;

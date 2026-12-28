@@ -19,7 +19,7 @@ test("TC002 - Verify that the banner buttons are available", async ({
   await expect(checkCustomizeButton).toBeVisible();
 });
 //============= TC003 =================
-test("TC003 - Banner section's Accept all button workability test", async ({
+test("TC003 - Verify Accept All cookie consent functionality", async ({
   page,
 }) => {
   await page.goto("https://the-internet.herokuapp.com/cookie_consent"); // open page

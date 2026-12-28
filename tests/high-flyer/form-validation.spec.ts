@@ -1,5 +1,5 @@
 /*
-Feladat: Űrlap validálás
+Feladat: Form Validation
 
 Készíts egy Playwright tesztet, amely az alábbi URL-en található űrlap validálását teszteli.
 A program töltse be a megadott oldalt és teszteld le az űrlap mezőinek validálását.
@@ -20,8 +20,8 @@ Tipp:
 import { test, expect } from "@playwright/test";
 import { formLocators } from "./helper/formLocators";
 
-test.describe("Űrlap validálás", () => {
-  test("az űrlap kitöltése után a gomb aktív lesz @urlapvalidalas", async ({
+test.describe("Form Validation", () => {
+  test("Verify that the sign-up button becomes enabled after completing the form @formvalidation", async ({
     page,
   }) => {
     const URL = await page.goto(

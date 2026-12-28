@@ -22,8 +22,8 @@ Tipp:
 
 import { test, expect } from "@playwright/test";
 
-test.describe("Többlépéses űrlap validálás", () => {
-  test("űrlap kitöltése és alert validálása", async ({ page }) => {
+test.describe("Multi-Step Form Validation", () => {
+  test("Verify multi-step form completion and alert message", async ({ page }) => {
     // Navigálj az oldalra
     // Állítsd be az alert kezelőt (mielőtt az alert megjelenne!)
     // Töltsd ki az űrlap mezőit lépésről lépésre

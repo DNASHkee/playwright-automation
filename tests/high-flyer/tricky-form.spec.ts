@@ -31,8 +31,8 @@ sorrendje és id-ja megváltozik!
 
 import { test, expect } from "@playwright/test";
 
-test.describe("Trükkös űrlap tesztek", () => {
-  test("Űrlap kitöltése és ellenőrzése", async ({ page }) => {
+test.describe("Tricky Form Tests", () => {
+  test("Verify form completion and validation", async ({ page }) => {
     // TODO: Navigálj az oldalra
     // TODO: Töltsd ki az űrlap mezőit tetszőleges adatokkal
     // FIGYELEM: Az ID-k változnak! Használj más selectort!

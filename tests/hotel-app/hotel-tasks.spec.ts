@@ -27,17 +27,17 @@ import { TEST_DATA } from "./data/test_data";
 import { navigateToHotelList, selectHotel } from "./helper/hotel-navigation";
 const URL = "http://hotel-v3.progmasters.hu/";
 
-test.describe("Hotel Oldal Tesztek @navtomainpage", () => {
+test.describe("Hotel Application Tests @hotel", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(URL);
   });
-  test("1. feladat - Navigálás a hotelek listájához @navtohotellist", async ({
+  test("Verify navigation to the hotel list @navtohotellist", async ({
     page,
   }) => {
     await navigateToHotelList(page);
   });
 
-  test("2. feladat - Checkboxok működésének ellenőrzése @checkbox", async ({
+  test("Verify hotel filter checkbox functionality @checkbox", async ({
     page,
   }) => {
     await navigateToHotelList(page);
@@ -63,7 +63,7 @@ test.describe("Hotel Oldal Tesztek @navtomainpage", () => {
     // - Ellenőrizd, hogy a kijelölések törlődtek
   });
 
-  test("3. feladat - Navigálás egy hotel oldalára @clickbutton", async ({
+  test("Verify navigation to a hotel details page @hoteldetails", async ({
     page,
   }) => {
     await navigateToHotelList(page);
@@ -73,7 +73,7 @@ test.describe("Hotel Oldal Tesztek @navtomainpage", () => {
     // - Válassz ki egy hotelt és kattints rá
   });
 
-  test("4. feladat - Hotel leírás hosszának ellenőrzése @textlength", async ({
+  test("Verify the length of the hotel description @textlength", async ({
     page,
   }) => {
     await navigateToHotelList(page);
@@ -91,7 +91,7 @@ test.describe("Hotel Oldal Tesztek @navtomainpage", () => {
     // - Ellenőrizd asserttel, hogy 500 karakternél hosszabb
   });
 
-  test("5. feladat - Bejelentkezés @login", async ({ page }) => {
+  test("Verify successful login @login", async ({ page }) => {
     // Megoldás helye:
     const login = page.getByText("Bejelentkezés");
     await login.click();

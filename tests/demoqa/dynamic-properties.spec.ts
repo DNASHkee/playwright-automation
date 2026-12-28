@@ -33,7 +33,7 @@ test.describe("DemoQA - Dynamic Properties", () => {
     await page.goto(BASE_URL, { waitUntil: "domcontentloaded" }); // a sok reklám miatt lassú, ezért érdemes domcontentloaded-et használni
   });
 
-  test("1. Random ID-jű szöveg ellenőrzése (5 karakter és változik) @elso", async ({
+  test("Verify that the random ID contains five characters and changes after reload @randomid", async ({
     page,
   }) => {
     const idLength = page.getByText("This text has random id");
@@ -42,14 +42,14 @@ test.describe("DemoQA - Dynamic Properties", () => {
     await expect(firstID).toHaveLength(5);
   });
 
-  test("2. Betöltéskor az első gomb tiltott @masodik", async ({ page }) => {
+  test("Verify that the first button is initially disabled @disabled", async ({ page }) => {
     const isBlocked = page.getByRole("button", {
       name: "Will enable 5 seconds",
     });
     await expect(isBlocked).toBeDisabled();
   });
 
-  test("3. Betöltéskor a harmadik gomb nem látható @hiddenbutton", async ({
+  test("Verify that the third button is initially hidden @hiddenbutton", async ({
     page,
   }) => {
     const afterButton = expect(
@@ -58,20 +58,20 @@ test.describe("DemoQA - Dynamic Properties", () => {
     await afterButton.toBeHidden();
   });
 
-  test("4. A harmadik gomb láthatóvá válik @aftervisible", async ({ page }) => {
+  test("Verify that the third button becomes visible @aftervisible", async ({ page }) => {
     const afterButton = expect(
       page.getByRole("button", { name: "Visible After 5 Seconds" }),
     );
     await afterButton.toBeVisible({ timeout: 6000 });
   });
 
-  test("5. A második gomb piros lesz @textdangerclass", async ({ page }) => {
+  test("Verify that the second button changes color to red @textdangerclass", async ({ page }) => {
     const afterRed = page.getByRole("button", { name: "Color Change" });
     await expect(afterRed).not.toHaveClass(/text-danger/);
     await expect(afterRed).toHaveClass(/text-danger/, { timeout: 6000 });
   });
 
-  test("6. Az első gomb aktív lesz (időméréssel) @isactive", async ({
+  test("Verify that the first button becomes enabled and measure the elapsed time @isactive", async ({
     page,
   }) => {
     const start = Date.now();

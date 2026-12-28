@@ -2,11 +2,11 @@ import { test, expect } from "@playwright/test";
 import { TIMEOUT } from "node:dns";
 const BASE_URL = "https://practice.expandtesting.com/dynamic-loading/2";
 
-test.describe("dynamic loading", () => {
+test.describe("Dynamic Loading", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(BASE_URL, { waitUntil: "domcontentloaded" }); //ne varjon a hirdetesekre!
   });
-  test("Hello World @helloworld", async ({ page }) => {
+  test("Verify dynamically loaded Hello World text @helloworld", async ({ page }) => {
     test.slow();
     const startButton = page.getByRole("button", { name: "Start" });
     await expect(startButton).toBeVisible();
