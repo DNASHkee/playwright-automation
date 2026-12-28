@@ -1,4 +1,13 @@
-//============== TC001 ================
+/**
+ * Cookie Consent Tests
+ *
+ * Coverage:
+ * - Cookie banner availability
+ * - Consent button interactions
+ * - Cookie value validation
+ * - Consent persistence after page reload
+ */
+
 import { test, expect } from "@playwright/test";
 test("TC001 - Verify that the cookie banner is available", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/cookie_consent");
@@ -6,7 +15,6 @@ test("TC001 - Verify that the cookie banner is available", async ({ page }) => {
   await expect(checkBannerTitle).toBeVisible();
   await expect(checkBannerTitle).toContainText("We use cookies");
 });
-//============= TC002 =================
 test("TC002 - Verify that the banner buttons are available", async ({
   page,
 }) => {
@@ -18,7 +26,6 @@ test("TC002 - Verify that the banner buttons are available", async ({
   const checkCustomizeButton = page.locator("#customize");
   await expect(checkCustomizeButton).toBeVisible();
 });
-//============= TC003 =================
 test("TC003 - Verify Accept All cookie consent functionality", async ({
   page,
 }) => {
@@ -28,7 +35,6 @@ test("TC003 - Verify Accept All cookie consent functionality", async ({
   const checkStatus = page.locator("#consent-status"); // search content-status id
   await expect(checkStatus).toContainText("allowed"); // verify that the cookie status is allowed text is visible
   const cookies = await page.context().cookies(); //
-  //console.log(cookies);
   let statusValue = "";
   for (let cookie of cookies) {
     if (cookie.name === "cookie_consent") {
@@ -39,7 +45,6 @@ test("TC003 - Verify Accept All cookie consent functionality", async ({
   }
   expect(statusValue).toBe("all");
 });
-//============= TC004 =================
 test("TC004 - Verify that the page saved the cookie after reload", async ({
   page,
 }) => {
@@ -48,7 +53,6 @@ test("TC004 - Verify that the page saved the cookie after reload", async ({
   await checkAcceptAllButton.click(); // click
   await page.reload(); // reload page
   const cookies = await page.context().cookies(); //
-  //console.log(cookies);
   let statusValue = "";
   for (let cookie of cookies) {
     if (cookie.name === "cookie_consent") {
@@ -57,7 +61,6 @@ test("TC004 - Verify that the page saved the cookie after reload", async ({
   }
   expect(statusValue).toBe("all");
 });
-//============= TC005 ================
 test("TC005 - Verify that the cookie banner is not visible after reload page", async ({
   page,
 }) => {
@@ -69,7 +72,6 @@ test("TC005 - Verify that the cookie banner is not visible after reload page", a
   await expect(checkBannerTitle).not.toBeVisible();
 });
 
-//============= TC006 ================
 test("TC006 - Verify that the only necessary button is working and save the page the right cookie value", async ({
   page,
 }) => {
@@ -79,7 +81,6 @@ test("TC006 - Verify that the only necessary button is working and save the page
   const checkStatus = page.locator("#consent-status"); // search content-status id
   await expect(checkStatus).toContainText("blocked"); // verify that the cookie status is blocked text is visible
   const cookies = await page.context().cookies(); //
-  //console.log(cookies);
   let statusValue = "";
   for (let cookie of cookies) {
     if (cookie.name === "cookie_consent") {

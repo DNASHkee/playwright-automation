@@ -1,3 +1,11 @@
+/**
+ * Dynamic Loading Tests
+ *
+ * Coverage:
+ * - Asynchronous content loading
+ * - Dynamic text validation
+ */
+
 import { test, expect } from "@playwright/test";
 import { TIMEOUT } from "node:dns";
 const BASE_URL = "https://practice.expandtesting.com/dynamic-loading/2";

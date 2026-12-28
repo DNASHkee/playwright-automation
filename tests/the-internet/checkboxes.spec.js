@@ -1,3 +1,11 @@
+/**
+ * Checkbox Tests
+ *
+ * Coverage:
+ * - Default checkbox states
+ * - Checkbox interactions
+ */
+
 import { test, expect } from "@playwright/test";
 test("TC001 - Verify that the first checkbox is initially unchecked and can be checked", async ({
   page,

@@ -1,6 +1,13 @@
-import { test, expect } from "@playwright/test";
+/**
+ * Image Validation Tests
+ *
+ * Coverage:
+ * - Image count validation
+ * - HTTP response status validation
+ * - Browser image loading checks
+ */
 
-// ===================== TC001 =====================
+import { test, expect } from "@playwright/test";
 
 test("TC001 - Verify the total number of images on the page", async ({
   page,
@@ -13,8 +20,6 @@ test("TC001 - Verify the total number of images on the page", async ({
   expect(imgCount).toBe(4); // Pontosan 4 képet várunk
 });
 
-// ===================== TC002 =====================
-
 test("TC002 - Verify the number of images in the example section", async ({
   page,
 }) => {
@@ -25,8 +30,6 @@ test("TC002 - Verify the number of images in the example section", async ({
 
   expect(imgCount).toBe(3);
 });
-
-// ===================== TC003 =====================
 
 test("TC003 - Verify HTTP status codes of all images in the example section", async ({
   page,
@@ -39,7 +42,6 @@ test("TC003 - Verify HTTP status codes of all images in the example section", as
 
   expect(imgCount).toBe(3);
 
-  // Végigmegyünk az összes képen
   for (let i = 0; i < imgCount; i++) {
     const currentImage = imgFinder.nth(i); // Kép kiválasztása index alapján
     const imageSrc = await currentImage.getAttribute("src"); // src attribútum lekérése
@@ -53,8 +55,6 @@ test("TC003 - Verify HTTP status codes of all images in the example section", as
   }
 });
 
-// ===================== TC004 =====================
-
 test("TC004 - Verify that images are successfully loaded in the browser", async ({
   page,
 }) => {
@@ -64,7 +64,6 @@ test("TC004 - Verify that images are successfully loaded in the browser", async 
   const imgCount = await imgFinder.count();
 
   expect(imgCount).toBe(3);
-  // Végigmegyünk az összes képen
   for (let i = 0; i < imgCount; i++) {
     const currentImage = imgFinder.nth(i); // Kép kiválasztása index alapján
     await currentImage.getAttribute("src"); // src attribútum lekérése

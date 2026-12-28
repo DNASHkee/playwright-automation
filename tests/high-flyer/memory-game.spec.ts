@@ -1,17 +1,12 @@
-/*
-Feladat: Memory Game automatizálása
-
-Automatizáljuk a játékot, majd a végén ellenőrizzük a 'You Rock!' felirat megjelenését.
-A feladatot Playwright teszt keretében oldjuk meg.
-https://high-flyer.hu/selenium/memory-game.html
-
-Tippek:
-- A kártyák 'data-id' attribútummal vannak ellátva, ami a párt jelzi
-- Minden data-id értékhez két kártya tartozik
-- Először számold meg, hány különböző pár van
-- Végigiterálásnál találd meg az azonos data-id-jú kártyákat és kattints rájuk
-- A játék végén egy 'You Rock!' üzenet jelenik meg
-*/
+/**
+ * Memory Game Tests
+ *
+ * Coverage:
+ * - Dynamic card collection
+ * - Card matching using data attributes
+ * - Iterative user interactions
+ * - Game completion validation
+ */
 
 import { test, expect } from "@playwright/test";
 
@@ -35,19 +30,5 @@ test.describe("Memory Game Tests @memorygame", () => {
     const rock = page.getByRole("heading", { name: "You Rock!" });
     await expect(rock).toBeVisible();
 
-    // TODO: Navigálj a https://high-flyer.hu/selenium/memory-game.html oldalra
-    // TODO: Keresd meg az összes kártyát (.card osztály)
-    // TODO: Számold ki, hány különböző pár van (összes kártya / 2)
-    // TODO: Végigiterálva minden páron (1-től pairs_number-ig):
-    //       - Keress rá a data-id alapján a két kártyára
-    //       - Kattints az első kártyára
-    //       - Kattints a második kártyára
-    //       - Várj egy kicsit (wait), hogy a kártyák visszaforduljanak, ha nem párok
-    // TODO: Ellenőrizd, hogy megjelent-e a győzelmi üzenet ('You Rock!')
   });
 });
-
-/*
-Teszt futtatása:
-- npx playwright test weekly_homeworks/weekly_homework_4/memoryGame.spec.ts
-*/

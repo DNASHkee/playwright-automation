@@ -1,4 +1,11 @@
-// - - - - - - - - TC001 - - - - - - - - - -
+/**
+ * Hotel Navigation Tests
+ *
+ * Coverage:
+ * - Navigation button availability
+ * - Hotel list navigation
+ */
+
 import { test, expect } from "@playwright/test";
 
 test("TC001 - Verify that the 'View Full List' button is visible and clickable", async ({
@@ -12,7 +19,6 @@ test("TC001 - Verify that the 'View Full List' button is visible and clickable",
   await buttonShow.click();
 });
 
-// - - - - - - - - TC002 - - - - - - - - - -
 test("TC002 - Verify navigation to the hotel list page after clicking the 'View Full List' button", async ({
   page,
 }) => {

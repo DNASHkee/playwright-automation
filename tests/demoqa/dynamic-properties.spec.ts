@@ -1,27 +1,13 @@
-// Futtatás:
-//   npx playwright test tests/day06/5_dynamic-properties.spec.ts
-//   npx playwright test tests/day06/5_dynamic-properties.spec.ts --headed
-//   npx playwright test tests/day06/5_dynamic-properties.spec.ts --ui
-
-/*
-Önálló gyakorlat: késve változó elemek a demoqa.com oldalon.
-
-1 feladat: Keressünk valami módszert a random id-jű szöveg megragadására és ellenőrizzük, hogy 5 karakter hosszú az ID,
-           valamint azt is, hogy minden betoltesnel valtozik
-
-2 feladat: Ellenőrizzük, hogy az első gomb valóban disabled az oldal betöltődésekor.
-
-3 feladat: Ellenőrizzük, hogy a harmadik gomb valóban nem látható az oldal betöltődésekor.
-
-4 feladat: Ellenőrizzük, hogy a harmadik gomb láthatóvá válik-e 5 másodperc után.
-
-5 feladat: Ellenőrizzük, hogy a második gomb attribútumai hogyan módosulnak 5 másodperc után.
-
-6 feladat: Ellenőrizzük, hogy az első gomb valóban enabled lesz 5 másodperc után.
-
-A tesztek most test.fixme-vel vannak jelölve, hogy az üres törzs ne adjon HAMIS ZÖLDET.
-Amikor egy tesztet megírsz, a .fixme-t töröld le róla.
-*/
+/**
+ * Dynamic Properties Tests
+ *
+ * Coverage:
+ * - Dynamic element IDs
+ * - Button state transitions
+ * - Delayed element visibility
+ * - CSS class changes
+ * - Timing validation
+ */
 
 import { test, expect } from "@playwright/test";
 import { after } from "node:test";

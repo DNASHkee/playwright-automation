@@ -1,4 +1,11 @@
-//===================TC001=====================
+/**
+ * Dropdown Tests
+ *
+ * Coverage:
+ * - Dropdown availability
+ * - Option selection
+ */
+
 import { test, expect } from "@playwright/test";
 test("TC001 - Verify that the dropdown is available and can select option 1", async ({
   page,
@@ -9,7 +16,6 @@ test("TC001 - Verify that the dropdown is available and can select option 1", as
   await checkDropdownAvailable.selectOption("1");
   await expect(checkDropdownAvailable).toHaveValue("1");
 });
-//===================TC002=====================
 test("TC002 - Verify that the dropdown is available and can select option 2", async ({
   page,
 }) => {

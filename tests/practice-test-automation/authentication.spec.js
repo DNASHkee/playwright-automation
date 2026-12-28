@@ -1,4 +1,11 @@
-//===================TC001=====================
+/**
+ * Authentication Tests
+ *
+ * Coverage:
+ * - Successful login
+ * - Logout functionality
+ */
+
 import { test, expect } from "@playwright/test";
 test("TC001 - Logout after successful login", async ({ page }) => {
   await page.goto("https://practicetestautomation.com/practice-test-login/"); // open login page

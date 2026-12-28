@@ -1,26 +1,14 @@
-/*
-FELADAT: Hotel Oldal Automatizálás Playwright-tel
-
-Ebben a feladatban egy hotel foglalási weboldalon végzünk különböző automatizálási teszteket.
-A feladatokat sorban oldd meg a Playwright keretrendszer használatával!
-
-URL: http://hotel-v3.progmasters.hu/
-
-Az alábbi feladatokat kell megoldanod:
-1. Navigálj el a hotelek listájához
-2. Ellenőrizd a checkboxok működését:
-   - Kattintsd be az összes checkboxot
-   - Kattints a "Szoba szolgáltatás szűrések törlése" gombra
-   - Ellenőrizd, hogy a kiválasztások törlődtek
-3. Navigálj el egy tetszőleges hotel oldalára
-4. Ellenőrizd asserttel, hogy a hotel hosszú leírása 500 karakternél hosszabb
-5. Jelentkezz be az oldalra és ellenőrizd, hogy sikeres volt a bejelentkezés
-   - Email: yfbbgienmkswuxwzvx@tmmwj.com
-   - Jelszó: 1234
-   - (Tipp: a bejelentkezés után megjelenik a kilépés link)
-
-FONTOS: Ez a fájl csak a feladat váz! Töltsd ki a test eseteket a saját megoldásoddal!
-*/
+/**
+ * Hotel Application Tests
+ *
+ * Coverage:
+ * - Hotel list navigation
+ * - Filter checkbox interactions
+ * - Hotel details navigation
+ * - Description length validation
+ * - User authentication
+ * - Environment-based test data
+ */
 
 import { test, expect } from "@playwright/test";
 import { TEST_DATA } from "./data/test_data";
@@ -55,12 +43,6 @@ test.describe("Hotel Application Tests @hotel", () => {
     for (const checkbox of await checkboxes.all()) {
       await expect(checkbox).not.toBeChecked();
     }
-    // Előbb navigálj a hotelek listájához!
-    // Megoldás helye:
-    // - Kattintsd be az összes checkboxot
-    // - Ellenőrizd, hogy be vannak-e jelölve
-    // - Kattints a "Szoba szolgáltatás szűrések törlése" gombra
-    // - Ellenőrizd, hogy a kijelölések törlődtek
   });
 
   test("Verify navigation to a hotel details page @hoteldetails", async ({
@@ -68,9 +50,6 @@ test.describe("Hotel Application Tests @hotel", () => {
   }) => {
     await navigateToHotelList(page);
     await selectHotel(page);
-    // Előbb navigálj a hotelek listájához!
-    // Megoldás helye:
-    // - Válassz ki egy hotelt és kattints rá
   });
 
   test("Verify the length of the hotel description @textlength", async ({
@@ -85,14 +64,9 @@ test.describe("Hotel Application Tests @hotel", () => {
       .innerText();
     expect(cardText.length).toBeGreaterThan(500);
     console.log(cardText.length);
-    // Előbb navigálj egy hotel oldalára!
-    // Megoldás helye:
-    // - Keresd meg a hotel hosszú leírását
-    // - Ellenőrizd asserttel, hogy 500 karakternél hosszabb
   });
 
   test("Verify successful login @login", async ({ page }) => {
-    // Megoldás helye:
     const login = page.getByText("Bejelentkezés");
     await login.click();
     const mail = page.getByRole("textbox", { name: "Email cím *" });
@@ -103,14 +77,5 @@ test.describe("Hotel Application Tests @hotel", () => {
     await loginAsRegistered.click();
     const checkLogoutText = page.getByText("Kilépés");
     await expect(checkLogoutText).toBeVisible();
-    // - Kattints a "Bejelentkezés" linkre
-    // - Töltsd ki az email és jelszó mezőket
-    // - Kattints a bejelentkezés gombra
-    // - Ellenőrizd, hogy megjelent a "Kilépés" link
   });
 });
-
-/*
-Teszt futtatása:
-- npx playwright test weekly_homeworks/weekly_homework_3/hotelTasks.spec.ts
-*/

@@ -1,22 +1,13 @@
-/*
-Feladat: Form Validation
+/**
+ * Form Validation Tests
+ *
+ * Coverage:
+ * - Reusable form locators
+ * - Input value validation
+ * - Checkbox and radio button interactions
+ * - Submit button state validation
+ */
 
-Készíts egy Playwright tesztet, amely az alábbi URL-en található űrlap validálását teszteli.
-A program töltse be a megadott oldalt és teszteld le az űrlap mezőinek validálását.
-A megoldáshoz próbálj meg különböző selectorokat használni az elemek beazonosításához.
-
-Az űrlap kitöltése akkor sikeres, ha az oldal alján lévő gomb aktív lesz (isEnabled).
-
-URL: https://high-flyer.hu/selenium/simplevalidation.html
-
-Bónusz feladat:
-- üres mezők esetén validációs hibák jelennek meg
-- hibás adatok esetén a gomb inaktív marad
-Tipp:
-- Használj Playwright teszt keretet (test.describe, test, await expect)
-- A gomb állapotát az isEnabled() metódussal ellenőrizheted
-- Próbálj ki különböző CSS, XPath és text-based selectorokat
-*/
 import { test, expect } from "@playwright/test";
 import { formLocators } from "./helper/formLocators";
 
@@ -74,13 +65,5 @@ test.describe("Form Validation", () => {
     await form.moreStuff.check();
     await expect(form.moreStuff).toBeChecked();
     await expect(form.signUpBTN).toBeEnabled();
-    // Töltsd be az oldalt
-    // Töltsd ki az űrlap mezőit
-    // Ellenőrizd, hogy a gomb aktív-e
   });
 });
-
-/*
-Teszt futtatása:
-- npx playwright test weekly_homeworks/weekly_homework_5/formValidation.spec.ts
-*/

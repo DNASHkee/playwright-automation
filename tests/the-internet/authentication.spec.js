@@ -1,4 +1,13 @@
-//===================TC001=====================
+/**
+ * Authentication Tests
+ *
+ * Coverage:
+ * - Login form availability
+ * - Valid and invalid credentials
+ * - Empty field validation
+ * - Logout functionality
+ */
+
 import { test, expect } from "@playwright/test";
 test("TC001 - Verify that the Username and Password field is available.", async ({
   page,
@@ -9,7 +18,6 @@ test("TC001 - Verify that the Username and Password field is available.", async 
   const checkPasswordIsAvailable = page.locator("#password");
   await expect(checkPasswordIsAvailable).toBeVisible();
 });
-//===================TC002=====================
 test("TC002 - Login with valid credentials", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/login"); // open login page
   const checkUsernameIsAvailable = page.locator("#username"); // locate username field
@@ -22,7 +30,6 @@ test("TC002 - Login with valid credentials", async ({ page }) => {
   const successMessage = page.locator("#flash"); // locate the success message
   await expect(successMessage).toContainText("You logged into a secure area!"); // verify successful login by checking the text
 });
-//===================TC003=====================
 test("TC003 - Login with invalid username", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/login"); // open login page
   const checkUsernameIsAvailable = page.locator("#username"); // locate username field
@@ -35,7 +42,6 @@ test("TC003 - Login with invalid username", async ({ page }) => {
   await expect(errorMessage).toContainText("Your username is invalid!"); // verify unsuccessful login by checking the text
   await expect(page).toHaveURL("https://the-internet.herokuapp.com/login"); // verify that the user remains on the login page after an unsuccessful login
 });
-//===================TC004=====================
 test("TC004 - Login with invalid password", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/login"); // open login page
   const checkUsernameIsAvailable = page.locator("#username"); // locate username field
@@ -48,7 +54,6 @@ test("TC004 - Login with invalid password", async ({ page }) => {
   await expect(errorMessage).toContainText("Your password is invalid!"); // verify unsuccessful login by checking the text
   await expect(page).toHaveURL("https://the-internet.herokuapp.com/login"); // verify that the user remains on the login page after an unsuccessful login
 });
-//===================TC005=====================
 test("TC005 - Login with empty fields", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/login"); // open login page
   const checkUsernameIsAvailable = page.locator("#username"); // locate username field
@@ -61,7 +66,6 @@ test("TC005 - Login with empty fields", async ({ page }) => {
   await expect(errorMessage).toContainText("Your username is invalid!"); // verify unsuccessful login by checking the text
   await expect(page).toHaveURL("https://the-internet.herokuapp.com/login"); // verify that the user remains on the login page after an unsuccessful login
 });
-//===================TC006=====================
 test("TC006 - Logout after successful login", async ({ page }) => {
   await page.goto("https://the-internet.herokuapp.com/login"); // open login page
   const checkUsernameIsAvailable = page.locator("#username"); // locate username field

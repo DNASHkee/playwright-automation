@@ -1,27 +1,11 @@
-/*
-Feladat - Pénzfeldobás
-
-Készíts egy Playwright tesztet, amely automatizálja a pénzfeldobás alkalmazás tesztelését.
-
-A program töltse be a pénzfeldobás app-ot:
-https://high-flyer.hu/hetihazi/feladat3_penzfeldobas.html
-
-Feladatod, hogy automatizáld Playwright segítségével a pénzfeldobás app tesztelését.
-
-Az alkalmazás akkor működik helyesen, ha 100 gombnyomásból legalább 30 fej van.
-
-Elvégzendő lépések:
-1. Navigálj a megadott URL-re X
-2. Kattints 100x a dobás gombra (ID: "submit")
-3. Minden kattintás után olvasd ki az eredményt (ID: "lastResult")
-4. Számold meg, hány alkalommal volt az eredmény "fej"
-5. Ellenőrizd, hogy a fejek száma legalább 30
-
-Tippek:
-- Használj ciklust a 100 dobáshoz
-- Tárolj egy számlálót a fejek számára
-- Használj Playwright expect() metódust az ellenőrzéshez
-*/
+/**
+ * Coin Flip Tests
+ *
+ * Coverage:
+ * - Repeated user interactions
+ * - Dynamic result collection
+ * - Statistical threshold validation
+ */
 
 import { test, expect } from "@playwright/test";
 
@@ -50,10 +34,3 @@ test.describe("Coin Flip Tests", () => {
     expect(headCount).toBeGreaterThanOrEqual(30);
   });
 });
-
-// Ide írd a megoldást
-
-/*
-Teszt futtatása:
-- npx playwright test weekly_homeworks/weekly_homework_7/coinFlip.spec.ts
-*/
