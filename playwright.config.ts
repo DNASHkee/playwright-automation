@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
 
-  reporter: "html",
+  reporter: [["list"], ["html"]],
 
   use: {
     trace: "on-first-retry",
