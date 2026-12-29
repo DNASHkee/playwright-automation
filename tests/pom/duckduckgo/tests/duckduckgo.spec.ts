@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import { DDGSearchPage } from "../pages/duckduckgo-search.page";
 const URL = "https://duckduckgo.com/";
 
-test.describe("DuckDuckGo Search @pom", () => {
+// Headless execution may trigger DuckDuckGo's 418 error page.
+test.use({ headless: false });
+test.describe("DuckDuckGo Search @ddgsearch", () => {
   let ddgPage: DDGSearchPage;
 
   test.beforeEach(async ({ page }) => {
@@ -12,6 +14,6 @@ test.describe("DuckDuckGo Search @pom", () => {
   test("Verify search functionality", async ({ page }) => {
     const searchText = "Playwright";
     await ddgPage.search(searchText);
-    await expect(page).toHaveURL(/Playwright/i);
+    await expect(page).toHaveURL(/[?&]q=Playwright/);
   });
 });

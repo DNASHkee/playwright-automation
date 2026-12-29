@@ -18,7 +18,7 @@ test.describe("Login Application @pom @e2e", () => {
 
     await loginPage.navigate(URL);
   });
-  test("Verify registration, login, account deletion and logout", async ({
+  test("Verify registration, login, account deletion and logout @loginapp", async ({
     page,
   }) => {
     await loginPage.clickRegisterButton();

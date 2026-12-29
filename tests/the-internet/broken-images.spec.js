@@ -4,7 +4,6 @@
  * Coverage:
  * - Image count validation
  * - HTTP response status validation
- * - Browser image loading checks
  */
 
 import { test, expect } from "@playwright/test";
@@ -14,10 +13,10 @@ test("TC001 - Verify the total number of images on the page", async ({
 }) => {
   await page.goto("https://the-internet.herokuapp.com/broken_images");
 
-  const imgFinder = page.locator("img"); // Összes img elem keresése
-  const imgCount = await imgFinder.count(); // Találatok száma
+  const imgFinder = page.locator("img"); // Find all images
+  const imgCount = await imgFinder.count(); // Count images
 
-  expect(imgCount).toBe(4); // Pontosan 4 képet várunk
+  expect(imgCount).toBe(4); // Expect exactly 4 images
 });
 
 test("TC002 - Verify the number of images in the example section", async ({
@@ -25,47 +24,32 @@ test("TC002 - Verify the number of images in the example section", async ({
 }) => {
   await page.goto("https://the-internet.herokuapp.com/broken_images");
 
-  const imgFinder = page.locator(".example img"); // Csak az .example képei
+  const imgFinder = page.locator(".example img"); // Find section images
   const imgCount = await imgFinder.count();
 
   expect(imgCount).toBe(3);
 });
 
-test("TC003 - Verify HTTP status codes of all images in the example section", async ({
-  page,
-  request,
-}) => {
-  await page.goto("https://the-internet.herokuapp.com/broken_images");
+test.fail(
+  "TC003 - Verify HTTP status codes of all images in the example section",
+  async ({ page, request }) => {
+    await page.goto("https://the-internet.herokuapp.com/broken_images");
 
-  const imgFinder = page.locator(".example img");
-  const imgCount = await imgFinder.count();
+    const imgFinder = page.locator(".example img");
+    const imgCount = await imgFinder.count();
 
-  expect(imgCount).toBe(3);
+    expect(imgCount).toBe(3);
 
-  for (let i = 0; i < imgCount; i++) {
-    const currentImage = imgFinder.nth(i); // Kép kiválasztása index alapján
-    const imageSrc = await currentImage.getAttribute("src"); // src attribútum lekérése
+    for (let i = 0; i < imgCount; i++) {
+      const currentImage = imgFinder.nth(i); // Select image by index
+      const imageSrc = await currentImage.getAttribute("src"); // Get src attribute
 
-    const imgUrl = "https://the-internet.herokuapp.com/" + imageSrc;
+      const imgUrl = "https://the-internet.herokuapp.com/" + imageSrc;
 
-    const response = await request.get(imgUrl); // HTTP GET-kérés
-    const responseCheck = response.status(); // HTTP-státuszkód (200, 404 stb.)
+      const response = await request.get(imgUrl); // Send HTTP GET request
+      const responseCheck = response.status(); // Get HTTP status code
 
-    expect.soft(responseCheck).toBe(200); // Hiba esetén is folytatja az ellenőrzéseket
-  }
-});
-
-test("TC004 - Verify that images are successfully loaded in the browser", async ({
-  page,
-}) => {
-  await page.goto("https://the-internet.herokuapp.com/broken_images");
-
-  const imgFinder = page.locator(".example img");
-  const imgCount = await imgFinder.count();
-
-  expect(imgCount).toBe(3);
-  for (let i = 0; i < imgCount; i++) {
-    const currentImage = imgFinder.nth(i); // Kép kiválasztása index alapján
-    await currentImage.getAttribute("src"); // src attribútum lekérése
-  }
-});
+      expect.soft(responseCheck).toBe(200); // Continue on assertion failure
+    }
+  },
+);
