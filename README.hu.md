@@ -8,6 +8,7 @@ Junior szoftvertesztelői portfólió, amely a képzés és az önálló gyakorl
 
 ## Technológiák és ismeretek
 
+- Adatvezérelt tesztelés JSON- és Excel-fájlokkal (SheetJS), környezeti változók, HTTP-státuszkódok és soft assertionök
 - Playwright, TypeScript, JavaScript, Node.js, npm
 - Page Object Model (POM), OOP, öröklődés, async/await, újrahasználható helper függvények
 - Funkcionális, E2E, cross-browser, pozitív és negatív tesztelés
@@ -16,12 +17,13 @@ Junior szoftvertesztelői portfólió, amely a képzés és az önálló gyakorl
 
 ## Kiemelt tesztek
 
-| Projekt | Bemutatott ismeretek |
-| --- | --- |
+| Projekt                                                             | Bemutatott ismeretek                                                                 |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Tricky Forms](tests/high-flyer/trickyForm.spec.ts)                 | Adatvezérelt űrlapkitöltés Excelből, dinamikus lokátorok és soft assertionök         |
 | [Login Application](tests/pom/login-app/tests/registration.spec.ts) | POM-alapú regisztráció, bejelentkezés, fióktörlés, kijelentkezés és JSON-tesztadatok |
-| [Hotel Application](tests/hotel-app/hotel-tasks.spec.ts) | Navigáció, szűrés, bejelentkezés és helper függvények |
-| [Broken Images](tests/the-internet/broken-images.spec.js) | HTTP-státuszkódok, soft assertionök és várt sikertelenség |
-| [DuckDuckGo](tests/pom/duckduckgo/tests/duckduckgo.spec.ts) | Keresés automatizálása újrahasználható page objecttel |
+| [Hotel Application](tests/hotel-app/hotel-tasks.spec.ts)            | Navigáció, szűrés, bejelentkezés és helper függvények                                |
+| [Broken Images](tests/the-internet/broken-images.spec.js)           | HTTP-státuszkódok, soft assertionök és várt sikertelenség                            |
+| [DuckDuckGo](tests/pom/duckduckgo/tests/duckduckgo.spec.ts)         | Keresés automatizálása újrahasználható page objecttel                                |
 
 A [POM mappában](tests/pom/) a locatorok és felhasználói műveletek elkülönülnek a tesztfolyamatoktól. A közös [BasePage](tests/pom/BasePage.ts) alapvető böngészőműveleteket biztosít. További tesztek a [tests mappában](tests/) találhatók.
 
@@ -43,15 +45,15 @@ HOTEL_PASSWORD=
 
 A `.env` fájlt és a valódi bejelentkezési adatokat ne commitold.
 
-| Művelet | Parancs |
-| --- | --- |
-| Összes teszt | `npx playwright test` |
-| Chromium | `npx playwright test --project=chromium` |
-| Firefox | `npx playwright test --project=firefox` |
-| UI mód | `npx playwright test --ui` |
-| Tesztlista | `npx playwright test --list --project=chromium` |
-| TypeScript-ellenőrzés | `npx tsc --noEmit` |
-| HTML-riport | `npx playwright show-report` |
+| Művelet               | Parancs                                         |
+| --------------------- | ----------------------------------------------- |
+| Összes teszt          | `npx playwright test`                           |
+| Chromium              | `npx playwright test --project=chromium`        |
+| Firefox               | `npx playwright test --project=firefox`         |
+| UI mód                | `npx playwright test --ui`                      |
+| Tesztlista            | `npx playwright test --list --project=chromium` |
+| TypeScript-ellenőrzés | `npx tsc --noEmit`                              |
+| HTML-riport           | `npx playwright show-report`                    |
 
 ## Continuous Integration (CI)
 
@@ -61,6 +63,7 @@ Az első CI-futtatás sikeres volt. Az aktuális eredmények az [Actions fülön
 
 ## Ismert korlátozások
 
+- A Tricky Forms gyakorlóoldal időnként felcseréli a telefonszám (Phone Number) és a beosztás (Role in Company) értékeit az eredménytáblázatban. A teszt soft assertionök segítségével jelzi az eltéréseket, miközben folytatja a többi adatsor ellenőrzését.
 - A külső gyakorlóoldalak működése és elérhetősége változhat.
 - A DuckDuckGo headed módban fut a korábban tapasztalt headless 418-as átirányítás miatt.
 - A Broken Images TC003 `test.fail()` annotációval kezeli a szándékosan hibás képforrásokat; a soft assertionök folytatják az ellenőrzéseket.

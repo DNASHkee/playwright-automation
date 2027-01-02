@@ -13,17 +13,18 @@ A junior software test automation portfolio built through software testing train
 - Playwright, TypeScript, JavaScript, Node.js, npm
 - Page Object Model (POM), OOP, inheritance, async/await and reusable helpers
 - Functional, E2E, cross-browser, positive and negative testing
-- JSON-based test data, environment variables, HTTP status checks and soft assertions
+- Data-driven testing with JSON and Excel (SheetJS), environment variables, HTTP status checks and soft assertions
 - Git, GitHub Actions (CI), GitHub Secrets, HTML reporting and debugging
 
 ## Featured tests
 
-| Project | What it demonstrates |
-| --- | --- |
-| [Login Application](tests/pom/login-app/tests/registration.spec.ts) | POM-based registration, login, account deletion and logout; JSON test data |
-| [Hotel Application](tests/hotel-app/hotel-tasks.spec.ts) | Navigation, filtering, authentication and reusable helpers |
-| [Broken Images](tests/the-internet/broken-images.spec.js) | HTTP status validation, soft assertions and expected failures |
-| [DuckDuckGo](tests/pom/duckduckgo/tests/duckduckgo.spec.ts) | Search automation using a reusable page object |
+| Project                                                             | What it demonstrates                                                          |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Tricky Forms](tests/high-flyer/trickyForm.spec.ts)                 | Data-driven form automation using Excel, dynamic locators and soft assertions |
+| [Login Application](tests/pom/login-app/tests/registration.spec.ts) | POM-based registration, login, account deletion and logout; JSON test data    |
+| [Hotel Application](tests/hotel-app/hotel-tasks.spec.ts)            | Navigation, filtering, authentication and reusable helpers                    |
+| [Broken Images](tests/the-internet/broken-images.spec.js)           | HTTP status validation, soft assertions and expected failures                 |
+| [DuckDuckGo](tests/pom/duckduckgo/tests/duckduckgo.spec.ts)         | Search automation using a reusable page object                                |
 
 The [POM directory](tests/pom/) contains page classes that separate locators and user actions from test scenarios. A shared [BasePage](tests/pom/BasePage.ts) provides common browser operations.
 
@@ -49,15 +50,15 @@ HOTEL_PASSWORD=
 
 Never commit `.env` or real credentials.
 
-| Purpose | Command |
-| --- | --- |
-| Run all tests | `npx playwright test` |
-| Chromium only | `npx playwright test --project=chromium` |
-| Firefox only | `npx playwright test --project=firefox` |
-| Interactive UI | `npx playwright test --ui` |
-| List test cases | `npx playwright test --list --project=chromium` |
-| TypeScript check | `npx tsc --noEmit` |
-| HTML report | `npx playwright show-report` |
+| Purpose          | Command                                         |
+| ---------------- | ----------------------------------------------- |
+| Run all tests    | `npx playwright test`                           |
+| Chromium only    | `npx playwright test --project=chromium`        |
+| Firefox only     | `npx playwright test --project=firefox`         |
+| Interactive UI   | `npx playwright test --ui`                      |
+| List test cases  | `npx playwright test --list --project=chromium` |
+| TypeScript check | `npx tsc --noEmit`                              |
+| HTML report      | `npx playwright show-report`                    |
 
 ## Continuous Integration
 
@@ -69,6 +70,7 @@ The initial CI run completed successfully. Current workflow results and reports 
 
 ## Known limitations
 
+- Tricky Forms occasionally swaps the Phone Number and Role in Company values in the results table. The test uses soft assertions to report these discrepancies while continuing to validate the remaining records.
 - External demo sites may change or become unavailable.
 - DuckDuckGo runs in headed mode because headless execution has previously redirected to a 418 error page.
 - Broken Images TC003 uses `test.fail()` to demonstrate expected failures on intentionally broken resources while continuing checks with soft assertions.
